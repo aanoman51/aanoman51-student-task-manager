@@ -1,0 +1,285 @@
+/* =========================================================
+   TaskFlow – Student Task Manager
+   Final version (Labs 1–5)
+   ========================================================= */
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* padding and border stay inside the width */
+}
+
+img {
+    max-width: 100%;          /* media never wider than its container */
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;                     /* Flexbox centers the card */
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+    color: #333;
+}
+
+/* ===== Flexible Main Card ===== */
+.container {
+    background-color: #ffffff;
+    width: 100%;              /* fills the screen on small devices */
+    max-width: 600px;         /* but never grows too wide on desktop */
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 2rem;          /* rem units scale with the browser */
+    color: #4c3f91;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ===== Input Area (Flexbox) ===== */
+.task-input {
+    display: flex;            /* input and button in one row */
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.task-input input {
+    flex: 1;                  /* input takes all remaining space */
+    min-width: 0;             /* lets the input shrink instead of overflowing */
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.task-input input:focus {
+    border-color: #667eea;
+}
+
+/* Priority dropdown */
+.task-input select {
+    flex-shrink: 0;
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* Red border when the user tries to add an empty task */
+.task-input input.error {
+    border-color: #e53e3e;
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+}
+
+/* ===== Warning Message ===== */
+.warning {
+    display: none;
+    margin: -18px 0 20px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #c53030;
+    background-color: #fff5f5;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+}
+
+.warning.show {
+    display: block;
+}
+
+.task-input button {
+    flex-shrink: 0;           /* button keeps its size */
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: #fff;
+    background-color: #667eea;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.task-input button:hover {
+    background-color: #5a67d8;
+    transform: translateY(-2px);
+}
+
+/* ===== Task List ===== */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.list-header h2 {
+    font-size: 1.2rem;
+}
+
+.task-count {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.task-list ul {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;            /* checkbox, text and badge in one row */
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9ff;
+    border: 1px solid #e2e5f5;
+    border-left: 5px solid #667eea;
+    border-radius: 8px;
+    transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.task-item:hover {
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    transform: translateX(4px);
+}
+
+.task-item input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: #667eea;
+    cursor: pointer;
+}
+
+.task-item label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;  /* long words wrap instead of overflowing */
+    cursor: pointer;
+}
+
+/* Newly added tasks fade in */
+.task-item.new {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    border-left-color: #48bb78;
+}
+
+.task-item.completed label {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* ===== Priority Badges ===== */
+.badge {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.badge.high   { background-color: #fed7d7; color: #c53030; }
+.badge.medium { background-color: #fefcbf; color: #b7791f; }
+.badge.low    { background-color: #c6f6d5; color: #2f855a; }
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* =========================================================
+   Media Query 1: Tablets and phones (600px and below)
+   ========================================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        border-radius: 12px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Stack the input and button vertically */
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input button,
+    .task-input select {
+        width: 100%;
+        padding: 14px;        /* larger touch target */
+    }
+
+    .task-item:hover {
+        transform: none;      /* no sliding on touch screens */
+    }
+}
+
+/* =========================================================
+   Media Query 2: Small phones (380px and below)
+   ========================================================= */
+@media (max-width: 380px) {
+    .header h1 {
+        font-size: 1.4rem;
+    }
+
+    .description {
+        font-size: 0.85rem;
+    }
+
+    .task-item {
+        flex-wrap: wrap;      /* badge moves to its own line if needed */
+        padding: 12px;
+    }
+}

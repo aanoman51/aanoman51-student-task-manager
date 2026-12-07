@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow – Student Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Header: title and description -->
+        <header class="header">
+            <h1>📝 TaskFlow</h1>
+            <p class="description">
+                A simple to-do list to organize your daily work. Add new tasks,
+                keep track of what's pending, and stay productive.
+            </p>
+        </header>
+
+        <!-- Task input area -->
+        <section class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <select id="prioritySelect" aria-label="Task priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+            </select>
+            <button type="button" id="addBtn">+ Add Task</button>
+        </section>
+
+        <!-- Warning message (hidden until needed) -->
+        <p id="warning" class="warning" role="alert"></p>
+
+        <!-- Task list -->
+        <section class="task-list">
+            <div class="list-header">
+                <h2>My Tasks</h2>
+                <span class="task-count" id="taskCount">2 of 3 pending</span>
+            </div>
+
+            <ul id="taskList">
+                <li class="task-item">
+                    <input type="checkbox" id="task1">
+                    <label for="task1">Complete the Web Programming lab report</label>
+                    <span class="badge high">High</span>
+                </li>
+
+                <li class="task-item">
+                    <input type="checkbox" id="task2">
+                    <label for="task2">Study for the Database Systems quiz</label>
+                    <span class="badge medium">Medium</span>
+                </li>
+
+                <li class="task-item completed">
+                    <input type="checkbox" id="task3" checked>
+                    <label for="task3">Buy groceries for the week</label>
+                    <span class="badge low">Low</span>
+                </li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <p>Student Task Manager © 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript file, loaded after the page content -->
+    <script src="script.js"></script>
+
+</body>
+</html>
